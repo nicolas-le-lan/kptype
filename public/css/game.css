@@ -1,0 +1,71 @@
+/* =========================================
+   INTERFACE DE JEU
+   ========================================= */
+
+/* Stats (Timer / WPM) */
+.stats { display: flex; gap: 30px; text-align: center; }
+.stat-box { display: flex; flex-direction: column; }
+.detail-label { font-size: 0.8rem; color: var(--sub-color); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Zone de frappe */
+.wrapper {
+    position: relative;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    height: 140px; /* Hauteur fixe pour le masque */
+    overflow: hidden; /* Masque la scrollbar */
+    margin-bottom: 2rem;
+    cursor: text;
+}
+
+.input-field { position: absolute; opacity: 0; z-index: -1; }
+
+.word-display {
+    color: var(--sub-color);
+    display: flex;
+    flex-wrap: wrap;
+    user-select: none;
+    width: 100%;
+    position: relative;
+    align-items: baseline;
+    align-content: flex-start;
+    transition: margin-top 0.3s ease; /* Pour le scroll manuel en JS */
+}
+
+.word { display: flex; margin-right: 1ch; margin-bottom: 0.5rem; position: relative; }
+.letter { position: relative; border-bottom: 2px solid transparent; }
+
+/* Couleurs Lettres */
+.letter.correct { color: var(--text-color); }
+.letter.incorrect { color: var(--error-color); }
+.letter.extra { color: #79252e; opacity: 0.8; }
+
+/* Curseur (Caret) - Calibré */
+#caret {
+    width: 2px;
+    height: 1.1em; /* Hauteur d'une lettre exacte */
+    background-color: var(--caret-color); /* Rouge Corail */
+    position: absolute;
+    top: 0; left: 0;
+    transition: transform 0.1s ease; /* Fluidité de mouvement */
+    animation: blink 1s infinite;
+    pointer-events: none;
+    z-index: 10;
+    margin-top: 6px; /* Ajustement vertical fin pour s'aligner sur le texte */
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.word-display.typing #caret { animation: none; opacity: 1; }
+
+/* Indices Clavier */
+.keyboard-hint { text-align: center; color: var(--sub-color); font-size: 0.8rem; margin-top: 15px; }
+.key-hint { background: #333; padding: 2px 6px; border-radius: 4px; color: #ccc; font-size: 0.7rem; border: 1px solid #444; }
+
+/* Lien Admin */
+.admin-link-container { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+@media (max-width: 768px) {
+    .header-main { flex-direction: column; align-items: center; gap: 20px; }
+    .wrapper { font-size: 1.2rem; }
+}

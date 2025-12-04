@@ -1,0 +1,44 @@
+<link rel="stylesheet" href="/css/game.css">
+
+<div class="container">
+    {{> header}}
+    <div class="stats" style="margin-bottom: 3rem; justify-content: center;">
+        <div class="stat-box">
+            <div class="detail-label">TEMPS</div>
+            <div id="timer" class="text-main" style="font-size: 2rem; font-weight: bold;">--</div>
+        </div>
+        <div class="stat-box">
+            <div class="detail-label">WPM</div>
+            <div id="wpm" class="text-main" style="font-size: 2rem; font-weight: bold;">0</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <input type="text" class="input-field" autocomplete="off" aria-label="Zone de saisie">
+        <div class="word-display" id="word-display">Chargement...</div>
+    </div>
+
+    <div class="action-bar">
+        <button id="btn-restart" class="btn-icon" title="Rejouer (TAB)">
+            <i class="fas fa-redo"></i>
+        </button>
+        <a href="/scoreboard" class="btn-icon" title="Classement (ESC)">
+            <i class="fas fa-trophy"></i>
+        </a>
+    </div>
+
+    <div class="keyboard-hint">
+        <span class="key-hint">TAB</span> rejouer &nbsp;•&nbsp; <span class="key-hint">ESC</span> classement
+    </div>
+    
+    {{#if (isAdmin user.username)}}
+        <div class="admin-link-container">
+            <a href="/admin" class="link-sub text-main"><i class="fas fa-cog"></i> Panneau Admin</a>
+        </div>
+    {{/if}}
+</div>
+
+<script>
+    window.initialGameConfig = JSON.parse('{{{json initialConfig}}}');
+</script>
+<script src="/js/game.js" defer></script>

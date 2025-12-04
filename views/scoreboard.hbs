@@ -1,0 +1,120 @@
+<link rel="stylesheet" href="/css/scoreboard.css">
+
+<div class="container">
+    
+    {{> header}}
+    <h1 class="glitch-title text-center" style="margin-bottom: 2rem;">Classement</h1>
+    
+    <div class="table-wrapper">
+        <table class="scoreboard-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Joueur</th>
+                    <th>WPM</th>
+                    <th>Raw</th>
+                    <th>Précision</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each scores}}
+                
+                {{#if this.isSeparator}}
+                    <tr class="separator-row">
+                        <td colspan="6"><i class="fas fa-ellipsis-v"></i></td>
+                    </tr>
+                {{/if}}
+
+                <tr class="score-row {{#if this.isMine}}current-user-row{{/if}}" data-stats='{{json this}}'>
+                    <td>
+                        <span class="rank-badge {{#if (lte this.rank 3)}}rank-{{this.rank}}{{else}}rank-other{{/if}}">
+                            {{this.rank}}
+                        </span>
+                    </td>
+                    <td class="player-cell">
+                        <img src="{{this.avatar}}" class="avatar-tiny" alt="">
+                        {{this.username}}
+                        {{#if this.isMine}} 
+                            <i class="fas fa-user text-gold" style="font-size:0.7rem; margin-left:8px;" title="Vous"></i>
+                        {{/if}}
+                    </td>
+                    <td class="text-gold font-bold">{{this.wpm}}</td>
+                    <td>{{this.raw}}</td>
+                    <td>{{this.acc}}%</td>
+                    <td class="date-cell">{{formatDate this.date}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="action-bar">
+        <a href="/" class="btn-icon" title="Retour au jeu (TAB)"><i class="fas fa-redo"></i></a>
+    </div>
+    <div class="keyboard-hint">
+        <span class="key-hint">TAB</span> retour au jeu
+    </div>
+</div>
+
+<div id="modal" class="modal-overlay">
+    <div class="modal-card">
+        <button class="close-btn" aria-label="Fermer">&times;</button>
+        
+        <div class="modal-header">
+            <img id="m-avatar" src="" alt="Avatar" class="modal-avatar">
+            <div class="header-info">
+                <h3 id="m-name" class="modal-username text-main">Username</h3>
+                <span id="m-date" class="modal-date">Date de la partie</span>
+            </div>
+        </div>
+
+        <div class="modal-body">
+            <div class="main-stat">
+                <span class="label">WPM</span>
+                <span id="m-wpm" class="value-huge text-main">0</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="label">Raw</span>
+                    <span id="m-raw" class="value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Précision</span>
+                    <span id="m-acc" class="value">0%</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Régularité</span>
+                    <span id="m-cons" class="value">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="char-legend">Détail des frappes</div>
+            <div class="chars-row">
+                <div class="char-item" title="Correctes">
+                    <span id="m-char-cor" class="c-val correct">0</span>
+                </div>
+                <span class="divider">/</span>
+                <div class="char-item" title="Incorrectes">
+                    <span id="m-char-inc" class="c-val incorrect">0</span>
+                </div>
+                <span class="divider">/</span>
+                <div class="char-item" title="Extra">
+                    <span id="m-char-ext" class="c-val extra">0</span>
+                </div>
+                <span class="divider">/</span>
+                <div class="char-item" title="Manquées">
+                    <span id="m-char-mis" class="c-val missed">0</span>
+                </div>
+            </div>
+            <div class="char-labels">
+                <span>cor</span><span>inc</span><span>ext</span><span>mis</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/scoreboard.js" defer></script>

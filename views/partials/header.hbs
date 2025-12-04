@@ -1,0 +1,21 @@
+<div class="header-main">
+    <div class="branding">
+        <h2 class="brand-title">KPType Race <span class="year-text">2025</span></h2>
+    </div>
+    
+    <div class="user-info">
+        {{#if user}}
+            <div class="user-badge">
+                <img src="{{user.avatar}}" class="avatar-small" alt="Avatar">
+                <span class="username">{{user.username}}</span>
+            </div>
+            <a href="/auth/logout" class="link-sub logout-btn" title="Se déconnecter">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        {{else}}
+            <a href="/auth/github" class="btn-login-small">
+                <i class="fab fa-github"></i> Se connecter
+            </a>
+        {{/if}}
+    </div>
+</div>

@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="/css/result.css">
+
+<div class="container">
+    {{> header}}
+
+    <div class="result-grid">
+        <div class="big-stats">
+            <div class="big-stat-item">
+                <div class="big-label">wpm</div>
+                <div class="big-number text-main" id="res-wpm">0</div>
+            </div>
+            <div class="big-stat-item">
+                <div class="big-label">acc</div>
+                <div class="big-number" id="res-acc">0%</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="wpmChart"></canvas>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div class="detail-card">
+            <div class="detail-label" id="res-mode-label">time</div>
+            <div class="detail-value" id="res-mode-val">30</div>
+            <div class="detail-sub">secondes</div>
+        </div>
+        
+        <div class="detail-card">
+            <div class="detail-label">raw</div>
+            <div class="detail-value" id="res-raw">0</div>
+            <div class="detail-sub">wpm brut</div>
+        </div>
+        
+        <div class="detail-card">
+            <div class="detail-label">characters</div>
+            <div class="chars-display">
+                <span id="char-cor" class="c-val correct">0</span>/
+                <span id="char-inc" class="c-val incorrect">0</span>/
+                <span id="char-ext" class="c-val extra">0</span>/
+                <span id="char-mis" class="c-val missed">0</span>
+            </div>
+            <div class="detail-sub">cor/inc/ext/mis</div>
+        </div>
+        
+        <div class="detail-card">
+            <div class="detail-label">consistency</div>
+            <div class="detail-value" id="res-cons">0%</div>
+            <div class="detail-sub">régularité</div>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <a href="/" class="btn-icon" title="Rejouer (TAB)"><i class="fas fa-redo"></i></a>
+        <a href="/scoreboard" class="btn-icon" title="Classement (ESC)"><i class="fas fa-trophy"></i></a>
+    </div>
+    <div class="keyboard-hint">
+        <span class="key-hint">TAB</span> rejouer &nbsp;•&nbsp; <span class="key-hint">ESC</span> classement
+    </div>
+</div>
+
+<script src="/js/result.js" defer></script>
